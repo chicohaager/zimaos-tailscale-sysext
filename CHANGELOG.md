@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0.7 — unreleased
+## v1.0.7 — 2026-12-22
 
 - **`/DATA` of another user no longer stops tailscaled:** on a ZimaOS 1.8 box `/DATA` belonged to
   the login user (uid 999, also its home) instead of root; that user could rename
@@ -18,6 +18,7 @@
   removed and recreated it, so a container with a bind mount of `/run/tailscale` kept the deleted directory. Seen on
   ZimaOS 1.8.1 with Caddy (`get_certificate tailscale`): TLS on the tailnet name failed with `internal error` until the
   container was restarted. `tools/test-runtime-dir.sh` checks it with a throwaway unit.
+- Built with Tailscale 1.106.6 (v1.0.6: 1.104.2).
 - `tools/test-appdata-guard.sh` compares the copy with `$LINTUX_MODKIT` (default `../lintux-modkit`), as `build.sh`.
 
 ## v1.0.6 — 2026-10-26
