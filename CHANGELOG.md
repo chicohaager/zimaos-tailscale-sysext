@@ -14,6 +14,10 @@
   symlink of another user stay refused (its owner could point it elsewhere after the check). Before, the folder
   behind a symlinked ancestor was not checked at all. A missing folder now says `fehlt`, a file
   `ist kein Ordner`. Do not strip the `! -L` test by hand: the folder the link points to then goes unchecked.
+- **`/run/tailscale` stays the same directory when tailscaled restarts** (`RuntimeDirectoryPreserve=yes`): systemd
+  removed and recreated it, so a container with a bind mount of `/run/tailscale` kept the deleted directory. Seen on
+  ZimaOS 1.8.1 with Caddy (`get_certificate tailscale`): TLS on the tailnet name failed with `internal error` until the
+  container was restarted. `tools/test-runtime-dir.sh` checks it with a throwaway unit.
 - `tools/test-appdata-guard.sh` compares the copy with `$LINTUX_MODKIT` (default `../lintux-modkit`), as `build.sh`.
 
 ## v1.0.6 — 2026-10-26

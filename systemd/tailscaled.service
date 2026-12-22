@@ -40,6 +40,9 @@ Restart=on-failure
 RestartSec=5
 RuntimeDirectory=tailscale
 RuntimeDirectoryMode=0755
+# Keep /run/tailscale over a stop and start. A container that binds the directory for the socket (Caddy's
+# "get_certificate tailscale") otherwise holds the deleted one and has no certificate until it is restarted.
+RuntimeDirectoryPreserve=yes
 Type=notify
 
 [Install]
