@@ -6,7 +6,7 @@
 #   sudo ./install.sh
 #
 # Or piped (verify the URL first!):
-#   curl -fsSL https://raw.githubusercontent.com/<user>/<repo>/main/install.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/chicohaager/zimaos-tailscale-sysext/main/install.sh | sudo bash
 #
 # What it does:
 #   1. Sanity-checks ZimaOS host (kernel modules, squashfs compression, paths)
@@ -181,7 +181,8 @@ else
   echo "▶ Fetching build artifacts from $REPO_RAW"
   curl -fsSL "$REPO_RAW/build.sh"                            -o "$WORK/build.sh"
   curl -fsSL "$REPO_RAW/VERSION"                             -o "$WORK/VERSION"
-  mkdir -p "$WORK/systemd"
+  mkdir -p "$WORK/systemd" "$WORK/sysext"
+  curl -fsSL "$REPO_RAW/sysext/appdata-guard.sh"             -o "$WORK/sysext/appdata-guard.sh"
   curl -fsSL "$REPO_RAW/systemd/tailscaled.service"          -o "$WORK/systemd/tailscaled.service"
   curl -fsSL "$REPO_RAW/systemd/tailscaled-watchdog.service" -o "$WORK/systemd/tailscaled-watchdog.service"
   curl -fsSL "$REPO_RAW/systemd/tailscaled-watchdog.timer"   -o "$WORK/systemd/tailscaled-watchdog.timer"

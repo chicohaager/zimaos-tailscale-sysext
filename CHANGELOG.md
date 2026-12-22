@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **`curl … install.sh | sudo bash` builds again:** since v1.0.5 the build needs `sysext/appdata-guard.sh`, but
+  `install.sh` without a checkout did not fetch it and stopped at the build, before anything was installed. The
+  release images and `sudo ./install.sh` from a checkout were not affected. `tools/test-piped-install.sh` compares
+  the fetched files with those `build.sh` uses.
+
 ## v1.0.7 — 2026-12-22
 
 - **`/DATA` of another user no longer stops tailscaled:** on a ZimaOS 1.8 box `/DATA` belonged to
